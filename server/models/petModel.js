@@ -5,31 +5,48 @@ const getId = () => id++;
 // TODO: Create an in-memory "database" array with 2-3 starter pets.
 // Each pet should have an id (from getId) and a name.
 
-
+let pets = [
+  { name: "kogmaw", id: getId() },
+  { name: "yuumi", id: getId() },
+  { name: "gnar", id: getId() },
+];
 
 // TODO: Create a new pet and add it to the array. Return the new pet.
 module.exports.create = (name) => {
-
-}
+  const newPet = { name, id: getId() };
+  pets.push(newPet);
+  return { ...newPet };
+};
 
 // TODO: Return a copy of all pets.
 module.exports.list = () => {
-
-}
+  return [...pets];
+};
 
 // TODO: Find and return a single pet by its ID.
 module.exports.find = (id) => {
-
-}
+  const pet = pets.find((p) => p.id === id);
+  if (!pet) {
+    return null;
+  }
+  return { ...pet };
+};
 
 // TODO: Update the name of a pet. Return the updated pet,
 // or null if not found.
-module.exports.update = (id, newName) => {
-
-}
+module.exports.update = (id, petName) => {
+  const pet = pets.find((p) => p.id === id);
+  if (!pet) return null;
+  pet.name = petName;
+  return { ...pet };
+};
 
 // TODO: Remove a pet from the array. Return the deleted pet,
 // or null if not found.
 module.exports.destroy = (id) => {
-
-}
+  const petIndex = pets.findIndex((p) => p.id === id);
+  if (petIndex < 0) {
+    return null;
+  }
+  return pets.splice(petIndex, 1);
+};
